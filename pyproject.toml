@@ -18,6 +18,7 @@ parts-inventory = "parts_inventory.cli:main"
 dev = [
     "pre-commit==4.7.0",
     "pytest==9.2.0",
+    "pytest-cov==7.1.0",
     "pytest-asyncio==1.5.0",
     "ruff==0.16.10",
     "ty==0.0.115",
@@ -34,6 +35,14 @@ module-root = "src"
 testpaths = ["tests"]
 pythonpath = ["."]
 asyncio_mode = "auto"
+
+[tool.coverage.run]
+source = ["app", "parts_inventory"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 75
+show_missing = true
 
 [tool.ruff]
 target-version = "py313"
